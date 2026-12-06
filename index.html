@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="robots" content="noindex">
+<title>Mohamed Ins</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mohamed Ins">
+<style>
+:root{--bg:#0b0f17;--c1:#171e2c;--c2:#10151f;--ln:#26304a;--tx:#e9eefb;--mu:#8d9ab8;--ac:#ffb454;--ac2:#4fd1c5;--rd:#ff6b6b;--gr:#5bd68a;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+#gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 20%,#1b2540,#0b0f17 70%);z-index:50;padding:24px}
+#gate form{width:100%;max-width:340px;text-align:center;animation:rise .7s ease both}
+#gate img{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 40px #000a}
+#gate h1{margin:14px 0 4px;font-size:26px;letter-spacing:.5px}
+#gate p{margin:0 0 18px;color:var(--mu);font-size:14px}
+input[type=password],input[type=text]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--c2);outline:0;text-align:center;font-size:18px;direction:ltr}
+input:focus{border-color:var(--ac)}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffc477,#f3a032);color:#2a1a00;font-weight:700;font-size:17px;box-shadow:0 6px 0 #a86a12,0 12px 24px #0008;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #a86a12,0 6px 12px #0008}
+.btn.s{background:var(--c1);color:var(--tx);box-shadow:0 4px 0 #0007,0 0 0 1px var(--ln) inset;font-size:15px;font-weight:600;padding:10px}
+#err{color:var(--rd);min-height:24px;margin-top:10px;font-size:14px}
+#app{display:none}
+header{position:sticky;top:0;z-index:20;background:#0b0f17ee;backdrop-filter:blur(8px);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1a2236}
+header img{width:34px;height:34px;border-radius:9px}
+header b{font-size:18px;flex:1}
+#badge{display:none;margin:10px 16px 0;padding:10px 14px;border-radius:14px;background:#3a2a06;border:1px solid #8a6212;color:#ffd58a;font-size:14px}
+main{padding:14px 16px;max-width:760px;margin:auto}
+.pg{display:none;animation:rise .45s ease both}.pg.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{font-size:20px;margin:6px 0 12px}
+.sub{color:var(--mu);font-size:13px;margin:-6px 0 12px}
+.card{position:relative;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid var(--ln);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 0 #ffffff12 inset,0 10px 22px #0009,0 2px 0 #000}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0}
+.num{font-size:34px;font-weight:800;line-height:1.1}
+.lbl{color:var(--mu);font-size:13px;margin-top:4px}
+.hero{background:linear-gradient(150deg,#243256,#121828);border-color:#33466f}
+.hero .num{font-size:44px}
+.late{color:var(--rd)}.ok{color:var(--gr)}.am{color:var(--ac)}
+.row{display:flex;gap:12px;align-items:flex-start}
+.row .tx{flex:1}
+.tg{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:99px;background:#222c45;color:var(--mu);margin:4px 0 0 6px}
+.tg.r{background:#43181c;color:#ff9c9c}.tg.a{background:#3d2d0a;color:#ffd08a}.tg.g{background:#12351f;color:#8ee8b0}
+.tk{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid #4a5a82;background:transparent;cursor:pointer;position:relative;margin-top:2px}
+.tk.d{border-color:var(--gr);background:var(--gr)}
+.tk svg{position:absolute;inset:-9px;width:46px;height:46px;pointer-events:none;overflow:visible}
+.ring{fill:none;stroke:var(--gr);stroke-width:3;stroke-dasharray:126;stroke-dashoffset:126;animation:rg .7s ease-out forwards}
+.spark{stroke:var(--ac);stroke-width:3;stroke-linecap:round;opacity:0;animation:sp .7s .1s ease-out forwards}
+@keyframes rg{to{stroke-dashoffset:0;opacity:.0}}
+@keyframes sp{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+.done .tx{opacity:.55;text-decoration:line-through}
+.kan{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -16px;padding:0 16px 8px}
+.col{flex:0 0 78%;max-width:300px;scroll-snap-align:start}
+.col h3{margin:4px 0 8px;font-size:15px;color:var(--mu)}
+.col .card{padding:10px 12px;font-size:14px}
+.bar{height:8px;border-radius:9px;background:#1b2338;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:9px}
+.empty{padding:26px 14px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:var(--r)}
+nav{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;justify-content:space-around;background:#0e1420f2;backdrop-filter:blur(10px);border-top:1px solid #1d263c;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:6px 2px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--ac)}
+#more{display:none;position:fixed;inset-inline:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:40;background:var(--c1);border:1px solid var(--ln);border-radius:20px;padding:8px;box-shadow:0 20px 40px #000c}
+#more button{display:block;width:100%;text-align:start;background:none;border:0;padding:13px 14px;font-size:16px;border-radius:12px;cursor:pointer}
+#more button:active{background:#222c45}
+.add{display:flex;gap:8px;margin-bottom:12px}.add input{text-align:start;direction:rtl;font-size:16px;padding:11px 14px}
+.add button{flex:none;width:auto;margin:0;padding:0 18px}
+canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--ln)}
+.log div{padding:9px 0;border-bottom:1px solid #1b2338;font-size:14px}.log small{color:var(--mu)}
+@media(min-width:700px){body{padding-bottom:30px}nav{position:sticky;top:57px;bottom:auto;order:-1;border-top:0;border-bottom:1px solid #1d263c}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<section id="gate"><form id="gf" autocomplete="off">
+<img src="icons/icon-192.png" alt="" width="96" height="96">
+<h1>Mohamed Ins</h1><p>اكتب كلمة السر عشان تفتح اللوحة</p>
+<input id="pw" type="password" placeholder="••••••••" autocomplete="current-password" required>
+<button class="btn" id="go">فتح</button><div id="err"></div></form></section>
+<div id="app">
+<header><img src="icons/icon-192.png" alt="" width="34" height="34"><b>Mohamed Ins</b><span id="today" class="sub" style="margin:0"></span></header>
+<div id="badge"></div>
+<main>
+<section class="pg" id="p-home"></section>
+<section class="pg" id="p-tasks"></section>
+<section class="pg" id="p-forget"></section>
+<section class="pg" id="p-proj"></section>
+<section class="pg" id="p-fu"></section>
+<section class="pg" id="p-idea"></section>
+<section class="pg" id="p-log"></section>
+<section class="pg" id="p-week"></section>
+<section class="pg" id="p-set"></section>
+</main>
+<div id="more"></div>
+<nav id="nav"></nav>
+</div>
+<script>
+"use strict";
+const V="202612061455";
+const $=s=>document.querySelector(s),E=new TextEncoder,D=new TextDecoder;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const b64=u=>{let s="";u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const pk=(pw,salt)=>crypto.subtle.importKey("raw",E.encode(pw),"PBKDF2",false,["deriveKey"]).then(k=>crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:200000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},true,["encrypt","decrypt"]));
+const enc=async(key,data)=>{const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,data));const o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return o};
+const dec=async(key,o)=>new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:o.slice(0,12)},key,o.slice(12)));
+let KEY,BASE,OPS=[],DATA,FROMCACHE=false,CACHEDATE=null,SALT;
+const DAY=864e5,dn=s=>Math.floor(Date.parse(s+"T00:00:00Z")/DAY);
+const iso=d=>new Date(d*DAY).toISOString().slice(0,10);
+const tdy=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/DAY)};
+const fmt=s=>s?new Date(s+"T00:00:00Z").toLocaleDateString("ar-EG",{day:"numeric",month:"long",timeZone:"UTC",numberingSystem:"latn"}):"من غير تاريخ مسجل";
+async function load(pw){
+ const r=await fetch("data.enc",{cache:"no-store"}).catch(()=>null);
+ if(!r||!r.ok)throw new Error("net");
+ FROMCACHE=r.headers.get("x-mi-cache")==="1";CACHEDATE=r.headers.get("date");
+ const raw=new Uint8Array(await r.arrayBuffer());SALT=raw.slice(0,16);
+ let key;const w=localStorage.getItem("mi_wrap");
+ if(w){const o=JSON.parse(w);const nk=await pk(pw,ub(o.s));const rk=await dec(nk,ub(o.c));key=await crypto.subtle.importKey("raw",rk,"AES-GCM",true,["encrypt","decrypt"])}
+ else key=await pk(pw,SALT);
+ BASE=JSON.parse(D.decode(await dec(key,raw.slice(16))));KEY=key;
+ const ol=localStorage.getItem("mi_ops");OPS=ol?JSON.parse(D.decode(await dec(key,ub(ol)))):[];
+ if(!FROMCACHE)localStorage.setItem("mi_ok",String(Date.now()));
+}
+function build(){
+ const tasks=BASE.tasks.map(t=>({...t}));
+ for(const o of OPS){if(o.op==="add")tasks.push({...o.t});else if(o.op==="close"){const t=tasks.find(x=>x.id===o.id);if(t&&!t.d)t.d=o.d}}
+ DATA={projects:BASE.projects,tasks,generated:BASE.generated};
+}
+async function saveOps(){localStorage.setItem("mi_ops",b64(await enc(KEY,E.encode(JSON.stringify(OPS)))))}
+/* computed metrics: everything below derives from DATA */
+function M(){
+ const T=DATA.tasks,t0=tdy(),open=x=>!x.d,age=x=>x.c?t0-dn(x.c):null;
+ const real=T.filter(x=>x.k!=="idea");
+ const o=real.filter(open);
+ const late=o.filter(x=>x.who!=="other"&&age(x)!=null&&age(x)>7);
+ const wme=T.filter(x=>x.k==="follow"&&x.who==="me"&&open(x));
+ const wot=T.filter(x=>x.k==="follow"&&x.who==="other"&&open(x));
+ const forget=T.filter(x=>open(x)&&(x.k==="forget"||!x.c));
+ const w0=t0-6;
+ const inW=s=>s&&dn(s)>=w0&&dn(s)<=t0;
+ const added=T.filter(x=>inW(x.c)),closed=T.filter(x=>inW(x.d));
+ const mv={};for(const x of added)mv[x.p]=(mv[x.p]||0)+1;for(const x of closed)mv[x.p]=(mv[x.p]||0)+1;
+ const top=Object.entries(mv).sort((a,b)=>b[1]-a[1]);
+ const dates=T.flatMap(x=>[x.c,x.d]).filter(Boolean).sort();
+ return{T,t0,real,o,late,wme,wot,forget,added,closed,top,w0,last:dates[dates.length-1]||null,age,
+  done:real.filter(x=>x.d),ideas:T.filter(x=>x.k==="idea"),undated:real.filter(x=>!x.c)};
+}
+const pl=(n,v)=>n===0?"ولا مهمة "+v[0]:n===1?"مهمة واحدة "+v[0]:n===2?"مهمتين "+v[1]:(n<=10?"مهام ":"مهمة ")+v[0];
+const AD=["اتضافت","اتضافوا"],CL=["اتقفلت","اتقفلوا"];
+const pn=id=>(DATA.projects.find(p=>p.id===id)||{name:id}).name;
+function tkRow(x,m){
+ const a=m.age(x),isl=m.late.includes(x);
+ const tags=(isl?'<span class="tg r">متأخر '+a+' يوم</span>':a!=null&&!x.d?'<span class="tg">من '+a+' يوم</span>':!x.c?'<span class="tg a">من غير تاريخ</span>':"")+
+  (x.k==="follow"&&x.who==="me"&&!x.d?'<span class="tg a">مستني ردك</span>':"")+(x.k==="follow"&&x.who==="other"&&!x.d?'<span class="tg">مستني حد تاني</span>':"")+'<span class="tg">'+esc(pn(x.p))+'</span>';
+ return'<div class="card'+(x.d?" done":"")+'"><div class="row"><button class="tk'+(x.d?" d":"")+'" data-id="'+x.id+'" aria-label="قفل المهمة"></button><div class="tx">'+esc(x.t)+'<div>'+tags+'</div></div></div></div>';
+}
+const list=(a,m,msg)=>a.length?a.map(x=>tkRow(x,m)).join(""):'<div class="empty">'+msg+'</div>';
+const rank=(x,m)=>(m.late.includes(x)?100:0)+(x.k==="follow"&&x.who==="me"?30:0)+(m.age(x)||0);
+const PG={
+ home(m){
+  const nOpen=m.o.length;
+  return'<h2>النهاردة ('+fmt(iso(m.t0))+')</h2><div class="card hero"><div class="num am">'+nOpen+'</div><div class="lbl">مهمة مفتوحة دلوقتي (من مجموع '+m.real.length+' مسجلة)</div></div>'+
+  '<div class="grid"><div class="card"><div class="num late">'+m.late.length+'</div><div class="lbl">متأخر (مفتوح أكتر من 7 أيام)</div></div>'+
+  '<div class="card"><div class="num am">'+m.wme.length+'</div><div class="lbl">مستني ردك</div></div>'+
+  '<div class="card"><div class="num ok">'+m.done.length+'</div><div class="lbl">اتقفلت</div></div>'+
+  '<div class="card"><div class="num">'+DATA.projects.length+'</div><div class="lbl">مشروع</div></div>'+
+  '<div class="card"><div class="num">'+m.wot.length+'</div><div class="lbl">مستني ناس تانية</div></div>'+
+  '<div class="card"><div class="num">'+m.ideas.length+'</div><div class="lbl">فكرة</div></div></div>'+
+  '<p class="sub" style="margin-top:14px">الأرقام كلها محسوبة من بيانات مسجلة. مفيش مواعيد تسليم مسجلة، فـ"متأخر" معناها مفتوحة بقالها أكتر من 7 أيام. '+(m.undated.length?m.undated.length+' مهمة مفتوحة من غير تاريخ مسجل.':'')+'</p>'+
+  '<h2>ابدأ من هنا</h2>'+list(m.o.slice().sort((a,b)=>rank(b,m)-rank(a,m)).slice(0,3),m,"مفيش مهام مفتوحة.");
+ },
+ tasks(m){
+  return'<h2>المهام الذكية</h2><p class="sub">مترتبة: المتأخر، بعدين اللي مستني ردك، بعدين الأقدم.</p><div class="add"><input id="nt" placeholder="مهمة جديدة…" maxlength="140"><button class="btn" id="na">+</button></div>'+
+  list(m.o.slice().sort((a,b)=>rank(b,m)-rank(a,m)),m,"كل المهام اتقفلت.")+(m.done.length?'<h2 style="margin-top:20px">اتقفلت ('+m.done.length+')</h2>'+m.done.slice().sort((a,b)=>b.d<a.d?-1:1).map(x=>tkRow(x,m)).join(""):"");
+ },
+ forget(m){return'<h2>حاجات ممكن تنساها</h2><p class="sub">مهام مسجلة كـ"افتكر" أو من غير تاريخ.</p>'+list(m.forget,m,"مفيش حاجة منسية مسجلة.")},
+ proj(m){
+  const cols=[["todo","جاهز"],["doing","شغال"],["wait","مستني رد"],["done","خلصان"]];
+  const colOf=x=>x.d?"done":(x.col||"todo");
+  const cards=DATA.projects.map(p=>{const ts=m.real.filter(x=>x.p===p.id),dn_=ts.filter(x=>x.d).length,pc=ts.length?Math.round(dn_/ts.length*100):0;
+   return'<div class="card"><b>'+esc(p.name)+'</b><div class="lbl">بدأ '+fmt(p.start)+' · '+ts.length+' مهمة · '+dn_+' اتقفلت · '+(ts.length-dn_)+' مفتوحة</div><div class="bar"><i style="width:'+pc+'%"></i></div><div class="lbl">'+pc+'% (من '+ts.length+' مهمة)</div></div>'}).join("");
+  const k=cols.map(([c,n])=>{const a=m.real.filter(x=>colOf(x)===c);return'<div class="col"><h3>'+n+' ('+a.length+')</h3>'+(a.map(x=>'<div class="card'+(x.d?" done":"")+'"><div class="tx">'+esc(x.t)+'</div><span class="tg">'+esc(pn(x.p))+'</span></div>').join("")||'<div class="empty">فاضي</div>')+'</div>'}).join("");
+  return'<h2>المشاريع</h2>'+cards+'<h2 style="margin-top:18px">كانبان</h2><div class="kan">'+k+'</div>';
+ },
+ fu(m){return'<h2>مستني ردك</h2>'+list(m.wme,m,"مفيش حاجة مستنية ردك.")+'<h2 style="margin-top:20px">مستني ناس تانية</h2>'+list(m.wot,m,"مفيش متابعات مفتوحة.")},
+ idea(m){return'<h2>الأفكار</h2>'+(m.ideas.length?m.ideas.map(x=>'<div class="card"><div class="tx">'+esc(x.t)+'</div><span class="tg">'+esc(pn(x.p))+'</span> <span class="tg">'+fmt(x.c)+'</span></div>').join(""):'<div class="empty">مفيش أفكار مسجلة.</div>')},
+ log(m){
+  const ev=[];for(const x of m.T){if(x.c)ev.push([x.c,"اتضافت",x]);if(x.d)ev.push([x.d,"اتقفلت",x])}
+  ev.sort((a,b)=>b[0]<a[0]?-1:b[0]>a[0]?1:0);
+  return'<h2>سجل النشاط</h2><p class="sub">'+ev.length+' حدث له تاريخ مسجل'+(m.undated.length?' ('+m.undated.length+' مهمة من غير تاريخ مش ظاهرة هنا)':'')+'</p><div class="card log">'+(ev.map(e=>'<div>'+(e[1]==="اتقفلت"?'<span class="ok">✓ ':'<span class="am">+ ')+e[1]+'</span> '+esc(e[2].t)+'<br><small>'+fmt(e[0])+' · '+esc(pn(e[2].p))+'</small></div>').join("")||'<div class="empty">مفيش نشاط.</div>')+'</div>';
+ },
+ week(m){
+  const top=m.top.slice(0,3);
+  return'<h2>الأسبوع (آخر 7 أيام)</h2><p class="sub">من '+fmt(iso(m.w0))+' لحد '+fmt(iso(m.t0))+'</p><div class="grid"><div class="card"><div class="num am">'+m.added.length+'</div><div class="lbl">'+pl(m.added.length,AD)+'</div></div><div class="card"><div class="num ok">'+m.closed.length+'</div><div class="lbl">'+pl(m.closed.length,CL)+'</div></div></div>'+
+  '<div class="card" style="margin-top:12px"><b>أكتر المشاريع حركة</b>'+(top.length?top.map(([id,n])=>'<div class="lbl">'+esc(pn(id))+': '+n+' حركة</div>').join(""):'<div class="lbl">مفيش حركة مسجلة الأسبوع ده. آخر نشاط مسجل: '+fmt(m.last)+'</div>')+'</div>'+
+  '<div class="card"><div class="num">'+m.o.length+'</div><div class="lbl">مفتوحة دلوقتي (تشمل شغل أقدم)</div></div>'+
+  '<canvas id="wc" width="1080" height="1350"></canvas><button class="btn" id="dl">حفظ كارت الأسبوع (PNG)</button>';
+ },
+ set(m){return'<h2>الإعدادات</h2><div class="card"><b>تغيير كلمة السر</b><div class="lbl">بتتغير على الجهاز ده بس.</div><input id="o1" type="password" placeholder="كلمة السر الحالية" style="margin-top:10px"><input id="n1" type="password" placeholder="الجديدة (8 حروف على الأقل)" style="margin-top:8px"><button class="btn s" id="cp">تغيير</button><div id="cpm" class="lbl"></div></div>'+
+  '<div class="card"><b>النسخة</b><div class="lbl">رقم الكاش: '+V+'<br>تاريخ البيانات: '+fmt(DATA.generated)+'</div><button class="btn s" id="lk">قفل التطبيق</button></div>'}
+};
+function drawCard(m){
+ const c=$("#wc");if(!c)return;const x=c.getContext("2d");x.direction="rtl";x.textAlign="center";
+ const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#1a2440");g.addColorStop(1,"#0b0f17");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ const T=(s,px,py,sz,col,w)=>{x.font=(w||"700")+" "+sz+"px system-ui,Tahoma,sans-serif";x.fillStyle=col;x.fillText(s,px,py)};
+ T("Mohamed Ins",540,110,58,"#ffb454");T("الأسبوع: "+fmt(iso(m.w0))+" ← "+fmt(iso(m.t0)),540,170,34,"#8d9ab8","500");
+ const box=(cx,y,n,col,lab)=>{x.fillStyle="#171e2c";x.strokeStyle="#33466f";x.lineWidth=2;x.beginPath();x.roundRect(cx-230,y,460,270,28);x.fill();x.stroke();T(String(n),cx,y+135,130,col,"800");T(lab,cx,y+210,36,"#c5cee6","500")};
+ box(785,230,m.added.length,"#ffb454",pl(m.added.length,AD));box(295,230,m.closed.length,"#5bd68a",pl(m.closed.length,CL));
+ x.fillStyle="#171e2c";x.beginPath();x.roundRect(65,530,950,190,28);x.fill();x.stroke();
+ T(String(m.o.length),800,660,110,"#e9eefb","800");T("مفتوحة دلوقتي",800,705,32,"#c5cee6","500");T("تشمل شغل أقدم",300,640,38,"#ffb454");T("مش بس اللي اتضاف الأسبوع ده",300,690,28,"#8d9ab8","500");
+ const byOpen=DATA.projects.map(p=>[p.id,m.o.filter(x=>x.p===p.id).length]).sort((a,b)=>b[1]-a[1]).slice(0,4),mx=Math.max(1,byOpen[0]?byOpen[0][1]:1);
+ T("أعلى المشاريع",540,785,42,"#e9eefb");T("حسب المهام المفتوحة (تشمل شغل أقدم)",540,825,26,"#8d9ab8","500");
+ byOpen.forEach(([id,n],i)=>{const y=860+i*84;x.textAlign="right";T(pn(id),1015,y+26,30,"#e9eefb","600");x.textAlign="center";
+  x.fillStyle="#1b2338";x.beginPath();x.roundRect(65,y+40,950,14,7);x.fill();x.fillStyle="#4fd1c5";x.beginPath();x.roundRect(65+950*(1-n/mx),y+40,Math.max(14,950*n/mx),14,7);x.fill();
+  x.textAlign="left";T(n+" مفتوحة",65,y+26,28,"#8d9ab8","500");x.textAlign="center"});
+ x.fillStyle="#171e2c";x.beginPath();x.roundRect(65,1215,950,100,24);x.fill();x.stroke();
+ const tp=m.top.slice(0,3);
+ if(!tp.length){T("مفيش حركة مسجلة الأسبوع ده. آخر نشاط: "+fmt(m.last),540,1275,30,"#8d9ab8","500")}
+ else{const tie=m.top.filter(a=>a[1]===tp[0][1]);T(tie.length>1?"أكتر حركة الأسبوع ده: تعادل بين "+tie.length+" مشاريع ("+tp[0][1]+" حركة لكل مشروع)":"المشروع الأكتر حركة: "+pn(tp[0][0])+" ("+tp[0][1]+" حركة)",540,1273,30,"#ffb454");T("الحركة = إضافة أو قفل مهمة",540,1303,22,"#8d9ab8","500")}
+}
+function celebrate(el){el.classList.add("d");el.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 46 46"><circle class="ring" cx="23" cy="23" r="20"/>'+[0,60,120,180,240,300].map(a=>'<line class="spark" x1="23" y1="23" x2="'+(23+22*Math.cos(a*Math.PI/180)).toFixed(1)+'" y2="'+(23+22*Math.sin(a*Math.PI/180)).toFixed(1)+'" style="transform-origin:23px 23px"/>').join("")+"</svg>")}
+let cur="home";
+const NAV=[["home","نظرة","M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"],["tasks","مهام","M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"],["proj","مشاريع","M3 7h7v6H3zM14 7h7v10h-7zM3 16h7v3H3z"],["fu","متابعات","M4 5h16v11H8l-4 4z"],["more","المزيد","M5 12h.01M12 12h.01M19 12h.01"]];
+const MORE=[["forget","حاجات ممكن تنساها"],["idea","الأفكار"],["log","سجل النشاط"],["week","الأسبوع"],["set","الإعدادات"]];
+function render(){
+ build();const m=M();$("#today").textContent=fmt(iso(m.t0));
+ document.querySelectorAll(".pg").forEach(p=>{p.classList.toggle("on",p.id==="p-"+cur)});
+ const el=$("#p-"+cur);el.innerHTML=PG[cur](m);
+ $("#nav").innerHTML=NAV.map(([k,n,d])=>'<button data-n="'+k+'" class="'+((k===cur||(k==="more"&&MORE.some(a=>a[0]===cur)))?"on":"")+'"><svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'+n+"</button>").join("");
+ if(cur==="week"){drawCard(m);$("#dl").onclick=()=>{const a=document.createElement("a");a.download="mohamed-ins-week.png";a.href=$("#wc").toDataURL("image/png");a.click()}}
+ if(cur==="tasks"){$("#na").onclick=async()=>{const v=$("#nt").value.trim();if(!v)return;OPS.push({op:"add",t:{id:"u"+Date.now(),t:v,p:"ins",k:"task",who:"me",c:iso(tdy()),col:"todo"}});await saveOps();render()}}
+ if(cur==="set"){$("#lk").onclick=()=>location.reload();$("#cp").onclick=changePw}
+ el.querySelectorAll(".tk:not(.d)").forEach(b=>b.onclick=async()=>{celebrate(b);OPS.push({op:"close",id:b.dataset.id,d:iso(tdy())});await saveOps();setTimeout(render,900)});
+ const bd=$("#badge");
+ if(FROMCACHE||navigator.onLine===false){const dt=localStorage.getItem("mi_ok");bd.style.display="block";bd.textContent="⚠ مفيش نت. ده بيانات قديمة، مش حالية. تاريخ البيانات: "+fmt(BASE.generated)+(dt?" · آخر مرة اتحدثت بنجاح: "+new Date(+dt).toLocaleString("ar-EG",{numberingSystem:"latn"}):"")}else bd.style.display="none";
+}
+async function changePw(){
+ const o=$("#o1").value,n=$("#n1").value,msg=$("#cpm");
+ if(n.length<8){msg.textContent="الجديدة لازم تكون 8 حروف على الأقل";return}
+ try{await load(o)}catch(e){msg.textContent="كلمة السر الحالية غلط";return}
+ const salt=crypto.getRandomValues(new Uint8Array(16)),nk=await pk(n,salt),raw=new Uint8Array(await crypto.subtle.exportKey("raw",KEY));
+ localStorage.setItem("mi_wrap",JSON.stringify({s:b64(salt),c:b64(await enc(nk,raw))}));
+ msg.textContent="اتغيرت. استخدم الجديدة المرة الجاية.";$("#o1").value=$("#n1").value="";
+}
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.n,mo=$("#more");
+ if(k==="more"){mo.innerHTML=MORE.map(([a,n])=>'<button data-m="'+a+'">'+n+"</button>").join("");mo.style.display=mo.style.display==="block"?"none":"block";return}
+ mo.style.display="none";cur=k;render();scrollTo(0,0)};
+$("#more").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#more").style.display="none";cur=b.dataset.m;render();scrollTo(0,0)};
+$("#gf").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";$("#go").disabled=true;
+ try{await load($("#pw").value);$("#gate").style.display="none";$("#app").style.display="block";cur="home";render()}
+ catch(x){$("#err").textContent=x.message==="net"?"مش قادر أحمّل البيانات (مفيش نت ومفيش نسخة محفوظة)":"كلمة السر غلط"}
+ $("#go").disabled=false;$("#pw").value=""};
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+</script>
+</body>
+</html>
